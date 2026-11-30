@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Filament\Clusters\Articles\Resources\ArticleResource\RelationManagers;
 
 use App\Filament\Clusters\Articles\Resources\Etymologies\Schema\FormSchema;
+use App\Filament\Support\Concerns\HasCachedCountBadge;
 use Filament\Support\Enums\Width;
 use App\Models\Article;
 use App\Filament\Clusters\Articles\Resources\Etymologies\Schema\TableSchema;
@@ -28,6 +29,8 @@ use Illuminate\Database\Eloquent\Model;
  */
 final class EtymologyRelationManager extends RelationManager
 {
+    use HasCachedCountBadge;
+
     /**
      * The name of the relationship as defined on the Article model.
      *

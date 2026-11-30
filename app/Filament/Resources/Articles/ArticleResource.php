@@ -18,6 +18,7 @@ use App\Filament\Resources\Articles\RelationManagers\ReactionsRelationManager;
 use App\Filament\Resources\Articles\RelationManagers\RelatedRelationManager;
 use App\Filament\Resources\Articles\RelationManagers\VotesRelationManager;
 use App\Filament\Resources\Articles\Schema\ArticleForm;
+use App\Filament\Resources\Articles\Schema\ArticleRelationInfolist;
 use App\Filament\Resources\Articles\Schema\WordInfolist;
 use App\Filament\Support\Concerns\HasActiveIcon;
 use App\Models\Article;
@@ -31,6 +32,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Cache;
 use UnitEnum;
+use Wit3\FilamentRelationNavigator\Concerns\HasRelationPages;
 
 /**
  * Class ArticleResource
@@ -48,6 +50,7 @@ use UnitEnum;
 final class ArticleResource extends Resource
 {
     use HasActiveIcon;
+    use HasRelationPages;
 
     /**
      * The Eloquent model that this resource represents.
@@ -93,6 +96,12 @@ final class ArticleResource extends Resource
     {
         return WordInfolist::make($schema);
     }
+
+    public static function relationPageHeader(Schema $schema): Schema
+    {
+        return ArticleRelationInfolist::make($schema);
+    }
+
 
     /**
      * Returns an array of relation manager classes that define related resources.

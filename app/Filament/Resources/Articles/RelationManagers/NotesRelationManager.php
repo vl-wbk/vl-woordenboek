@@ -8,6 +8,7 @@ use App\Attributes\Todo;
 use App\Concerns\InteractsWithAuthenticatedUser;
 use App\Enums\Notes\Visibility;
 use App\Filament\Resources\Articles\Pages\ViewWord;
+use App\Filament\Support\Concerns\HasCachedCountBadge;
 use App\Models\Note;
 use App\Models\User;
 use App\UserTypes;
@@ -43,6 +44,7 @@ use Illuminate\Support\Facades\Auth;
 final class NotesRelationManager extends RelationManager
 {
     use InteractsWithAuthenticatedUser;
+    use HasCachedCountBadge;
 
     /**
      * Defines the relationship name that corresponds to the notes() method in the Article model.

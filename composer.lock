@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "87be51840479eadd62625d6c31c2686b",
+    "content-hash": "150e0048a6eb20bf50d51c17916e8a0d",
     "packages": [
         {
             "name": "a909m/filament-statefusion",
@@ -14926,6 +14926,78 @@
                 "source": "https://github.com/webmozarts/assert/tree/2.5.1"
             },
             "time": "2026-11-15T13:41:13+00:00"
+        },
+        {
+            "name": "wit3/filament-relation-navigator",
+            "version": "v1.8.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/wit3/filament-relation-navigator.git",
+                "reference": "c70d1fa9eb1e518c948bd99c28cd137fbf6486d0"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/wit3/filament-relation-navigator/zipball/c70d1fa9eb1e518c948bd99c28cd137fbf6486d0",
+                "reference": "c70d1fa9eb1e518c948bd99c28cd137fbf6486d0",
+                "shasum": ""
+            },
+            "require": {
+                "filament/filament": "^4.13|^5.0",
+                "php": "^8.2",
+                "spatie/laravel-package-tools": "^1.15"
+            },
+            "require-dev": {
+                "larastan/larastan": "^3.0",
+                "laravel/pint": "^1.18",
+                "orchestra/testbench": "^10.0|^11.0",
+                "pestphp/pest": "^3.0|^4.0",
+                "pestphp/pest-plugin-browser": "^4.0",
+                "pestphp/pest-plugin-laravel": "^3.0|^4.0",
+                "pestphp/pest-plugin-livewire": "^3.0|^4.0"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Wit3\\FilamentRelationNavigator\\FilamentRelationNavigatorServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Wit3\\FilamentRelationNavigator\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Salvatore Scalzi",
+                    "homepage": "https://github.com/wit3",
+                    "role": "Developer"
+                }
+            ],
+            "description": "Give every Filament relation manager its own page (/{record}/{relation}) and switch between them from the breadcrumb, reusing the relation managers you already have.",
+            "homepage": "https://wit3.github.io/filament-relation-navigator/",
+            "keywords": [
+                "breadcrumbs",
+                "filament",
+                "filament-plugin",
+                "filamentphp",
+                "laravel",
+                "livewire",
+                "navigation",
+                "relation-manager",
+                "relation-pages"
+            ],
+            "support": {
+                "docs": "https://wit3.github.io/filament-relation-navigator/",
+                "issues": "https://github.com/wit3/filament-relation-navigator/issues",
+                "source": "https://github.com/wit3/filament-relation-navigator"
+            },
+            "time": "2026-11-15T18:04:42+00:00"
         }
     ],
     "packages-dev": [

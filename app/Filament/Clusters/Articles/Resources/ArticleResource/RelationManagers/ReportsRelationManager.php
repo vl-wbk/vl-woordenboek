@@ -10,6 +10,7 @@ use App\Filament\Clusters\Articles\Resources\ArticleReports\Schema\ReportInfolis
 use App\Filament\Clusters\Articles\Resources\ArticleReports\Schema\TableSchema;
 use App\Filament\Clusters\Volunteers\Resources\VolunteerPositions\Actions\CreateAction;
 use App\Filament\Resources\Articles\Pages\ViewWord;
+use App\Filament\Support\Concerns\HasCachedCountBadge;
 use App\Models\ArticleReport;
 use BackedEnum;
 use Filament\Actions\Action;
@@ -27,6 +28,8 @@ use Illuminate\Database\Eloquent\Model;
 
 final class ReportsRelationManager extends RelationManager
 {
+    use HasCachedCountBadge;
+
     protected static string $relationship = 'reports';
 
     protected static ?string $title = 'Meldingen';

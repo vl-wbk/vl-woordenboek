@@ -6,6 +6,7 @@ namespace App\Filament\Resources\Articles\RelationManagers;
 
 use App\Filament\Clusters\Articles\Resources\Labels\LabelResource;
 use App\Filament\Resources\Articles\Pages\ViewWord;
+use App\Filament\Support\Concerns\HasCachedCountBadge;
 use App\Models\Label;
 use BackedEnum;
 use Filament\Actions\AttachAction;
@@ -37,6 +38,8 @@ use Illuminate\Support\Str;
  */
 final class LabelsRelationManager extends RelationManager
 {
+    use HasCachedCountBadge;
+
     /**
      * Defines the name of the relationship method on the owner article model that this relation manager interacts with.
      * This property explicitly links the manager to the `labels` relationship defined within the `Article` model.

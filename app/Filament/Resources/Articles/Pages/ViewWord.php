@@ -21,6 +21,7 @@ use Filament\Support\Icons\Heroicon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Kirschbaum\Commentions\Filament\Actions\CommentsAction;
+use Wit3\FilamentRelationNavigator\Concerns\HasRelationNavigator;
 
 /**
  * Class ViewWord
@@ -38,6 +39,8 @@ use Kirschbaum\Commentions\Filament\Actions\CommentsAction;
  */
 final class ViewWord extends ViewRecord
 {
+    use HasRelationNavigator;
+
     /**
      * Specifies the resource associated with this page.
      * This property links the `ViewWord` page to the `ArticleResource`, ensuring that the correct resource configuration is used for displaying and managing articles.
@@ -95,6 +98,13 @@ final class ViewWord extends ViewRecord
                 ->icon(Heroicon::OutlinedTrash),
         ];
     }
+
+    // ViewCustomer
+public function getRelationManagers(): array
+{
+    return [];
+}
+
 
     /**
      * Custom resolution logic for the page's record.

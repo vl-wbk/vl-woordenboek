@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Filament\Clusters\Articles\Resources\ArticleResource\RelationManagers;
 
+use App\Filament\Support\Concerns\HasCachedCountBadge;
 use App\Models\User;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Actions\ViewAction;
@@ -18,6 +19,8 @@ use OwenIt\Auditing\Models\Audit;
 
 final class AuditsRelationManager extends RelationManager
 {
+    use HasCachedCountBadge;
+
     protected static string $relationship = 'audits';
 
     protected static string | \BackedEnum | null $icon = 'heroicon-o-pencil-square';

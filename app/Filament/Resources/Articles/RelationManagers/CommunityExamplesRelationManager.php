@@ -12,13 +12,14 @@ use App\Filament\Clusters\Articles\Resources\ExampleSentences\Actions\MigrateExa
 use App\Filament\Clusters\Articles\Resources\ExampleSentences\Schema\ExampleSentenceForm;
 use App\Filament\Clusters\Volunteers\Resources\VolunteerPositions\Actions\CreateAction;
 use App\Filament\Resources\Articles\Pages\ViewWord;
+use App\Filament\Support\Concerns\HasCachedCountBadge;
 use App\Policies\UserExamplePolicy;
 use App\States\ExampleSentence\Approved;
 use App\States\ExampleSentence\Pending;
 use App\States\ExampleSentence\Rejected;
 use App\States\ExampleSentence\Unpublished;
 use BackedEnum;
-use Filament\Actions\{ActionGroup, BulkActionGroup, DeleteBulkAction, EditAction};
+use Filament\Actions\{Action, ActionGroup, BulkActionGroup, DeleteBulkAction, EditAction};
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Schemas\Schema;
 use Filament\Support\Enums\FontWeight;
@@ -26,6 +27,7 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Model;
+use Override;
 
 /**
  * CommunityExamplesRelationManager: Orchestrates the moderation lifecycle of crowdsourced content.
@@ -44,6 +46,8 @@ use Illuminate\Database\Eloquent\Model;
  */
 final class CommunityExamplesRelationManager extends RelationManager
 {
+    use HasCachedCountBadge;
+
     /** @var string $relationship - The Eloquent relation ship name on the parent Article model. */
     protected static string $relationship = 'userExamples';
 
@@ -52,6 +56,11 @@ final class CommunityExamplesRelationManager extends RelationManager
 
     /** @var string|BackedEnum|null $icon Standardized icon for conversational content. */
     protected static string|BackedEnum|null $icon = Heroicon::OutlinedChatBubbleLeftRight;
+
+    public static function getRelationPageTitle(Model $ownerRecord): string
+    {
+        return "{$ownerRecord->word} - voorbeeldzinnen";
+    }
 
     /**
      * Toggles the read-only state of the manager.
@@ -75,23 +84,6 @@ final class CommunityExamplesRelationManager extends RelationManager
     public static function canViewForRecord(Model $ownerRecord, string $pageClass): bool
     {
         return $pageClass === ViewWord::class;
-    }
-
-    /**
-     * Generates a numeric badge for the relation tab.
-     *
-     * Provides immediate visual feedback to the volunteer regardin the volume of
-     * community contributions wiothout requiring an active tab switch.
-     *
-     * @param  Article    $ownerRecord  The parent Article record.
-     * @param  string     $pageClass    The class name of the current Filament page.
-     * @return string|null
-     */
-    public static function getBadge(Model $ownerRecord, string $pageClass): ?string
-    {
-        $count = $ownerRecord->userExamples->count();
-
-        return $count > 0 ? (string) $count : null;
     }
 
     /**

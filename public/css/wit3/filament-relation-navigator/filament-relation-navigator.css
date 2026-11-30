@@ -1,0 +1,113 @@
+.fi-relation-navigator {
+    display: inline-flex;
+}
+
+.fi-relation-navigator-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    border-radius: 0.375rem;
+    padding: 0.125rem 0.375rem;
+    margin: -0.125rem -0.375rem;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+
+.fi-relation-navigator-trigger:hover,
+.fi-relation-navigator-trigger:focus-visible {
+    background-color: rgb(0 0 0 / 0.05);
+    outline: none;
+}
+
+:is(.dark) .fi-relation-navigator-trigger:hover,
+:is(.dark) .fi-relation-navigator-trigger:focus-visible {
+    background-color: rgb(255 255 255 / 0.05);
+}
+
+.fi-relation-navigator-trigger-icon {
+    width: 1rem;
+    height: 1rem;
+    opacity: 0.7;
+}
+
+.fi-relation-navigator-item.fi-active {
+    font-weight: 600;
+}
+
+/* Preset "github" */
+
+.fi-relation-navigator-preset-github {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.125rem;
+}
+
+.fi-relation-navigator-caret {
+    transition: background-color 0.15s ease;
+    background-color: rgb(0 0 0 / 0.04);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.375rem;
+    padding: 0.125rem;
+    color: inherit;
+    cursor: pointer;
+}
+
+.fi-relation-navigator-caret:hover,
+.fi-relation-navigator-caret:focus-visible {
+    background-color: rgb(0 0 0 / 0.1);
+    outline: none;
+}
+
+:is(.dark) .fi-relation-navigator-caret {
+    background-color: rgb(255 255 255 / 0.06);
+}
+
+:is(.dark) .fi-relation-navigator-caret:hover,
+:is(.dark) .fi-relation-navigator-caret:focus-visible {
+    background-color: rgb(255 255 255 / 0.16);
+}
+
+.fi-relation-navigator-heading {
+    padding: 0.75rem 0.75rem 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.fi-relation-navigator-search {
+    padding: 0.5rem;
+    border-bottom: 1px solid rgb(0 0 0 / 0.05);
+}
+
+:is(.dark) .fi-relation-navigator-search {
+    border-bottom-color: rgb(255 255 255 / 0.1);
+}
+
+.fi-relation-navigator-item-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+}
+
+.fi-relation-navigator-check {
+    width: 1rem;
+    height: 1rem;
+}
+
+.fi-relation-navigator-empty {
+    padding: 0.75rem;
+    font-size: 0.875rem;
+    opacity: 0.7;
+}
+
+/* The line between record pages and relation pages (menu.separator). */
+
+.fi-relation-navigator-lists > .fi-dropdown-list + .fi-dropdown-list {
+    border-top: 1px solid var(--gray-100, rgb(0 0 0 / 0.06));
+}
+
+:is(.dark) .fi-relation-navigator-lists > .fi-dropdown-list + .fi-dropdown-list {
+    border-top-color: rgb(255 255 255 / 0.05);
+}

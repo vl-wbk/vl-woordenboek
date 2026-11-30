@@ -58,7 +58,8 @@
         "spatie/laravel-route-attributes": "^1.25",
         "spatie/laravel-welcome-notification": "^2.4",
         "statikbe/laravel-filament-chained-translation-manager": "^4.0",
-        "watson/active": "^7.1"
+        "watson/active": "^7.1",
+        "wit3/filament-relation-navigator": "^1.8"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",

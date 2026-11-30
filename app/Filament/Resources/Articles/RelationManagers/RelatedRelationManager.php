@@ -7,6 +7,7 @@ namespace App\Filament\Resources\Articles\RelationManagers;
 use App\Models\Article;
 use App\Filament\Resources\Articles\ArticleResource;
 use App\Filament\Resources\Articles\Pages\ViewWord;
+use App\Filament\Support\Concerns\HasCachedCountBadge;
 use BackedEnum;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Support\Icons\Heroicon;
@@ -21,6 +22,8 @@ use Illuminate\Database\Eloquent\Model;
  */
 final class RelatedRelationManager extends RelationManager
 {
+    use HasCachedCountBadge;
+
     /**
      * The name of the Eloquent relationship on the parent model (Article).
      * This relationship is typically defined as a Many-to-Many on the Article model.
