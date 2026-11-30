@@ -91,6 +91,7 @@ final class ViewWord extends ViewRecord
         return [
             $this->getCommentsAction(),
             $this->getPreviewAction(),
+            $this->markAsActions(),
             $this->getManagementActionGroup(),
             $this->getPublicationActionGroup(),
 
@@ -99,12 +100,17 @@ final class ViewWord extends ViewRecord
         ];
     }
 
-    // ViewCustomer
-public function getRelationManagers(): array
-{
-    return [];
-}
+    public function getRelationManagers(): array
+    {
+        return [];
+    }
 
+    public function markAsActions(): ActionGroup
+    {
+        return ActionGroup::make([
+
+        ]);
+    }
 
     /**
      * Custom resolution logic for the page's record.

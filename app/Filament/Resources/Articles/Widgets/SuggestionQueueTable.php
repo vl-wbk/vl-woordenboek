@@ -10,29 +10,68 @@ use App\Models\Article;
 use App\Models\User;
 use Deldius\UserField\UserColumn;
 use Filament\Actions\Action;
-use Filament\Support\Icons\Heroicon;
-use Filament\Tables\Table;
-use Filament\Widgets\TableWidget;
-use Illuminate\Database\Eloquent\Builder;
 use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
 use Filament\Support\Enums\FontWeight;
+use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
+use Filament\Tables\Table;
+use Filament\Widgets\TableWidget;
+use Illuminate\Database\Eloquent\Builder;
 use LogicException;
 
 class SuggestionQueueTable extends TableWidget
 {
     public const unprocessed = 'unprocessed';
+
+    public const incomingSuggestions = 'invoming-suggestions';
     public const draft = 'draft';
     public const rejected = 'rejected';
+
+    /**
+     * Gate ability a user needs to access each tab.
+     *
+     * @var array<string, string>
+     */
+    private const abilities = [
+        self::unprocessed => 'viewSuggestionQueue',
+        self::draft => 'viewOwnDrafts',
+        self::rejected => 'viewOwnRejections',
+        self::incomingSuggestions => 'viewIncomingSuggestions',
+    ];
 
     public string $activeTab = self::unprocessed;
 
     protected int|string|array $columnSpan = 'full';
 
+    /**
+     * Hide the widget entirely when the user can access no tab.
+     */
+    public static function canView(): bool
+    {
+        /** @var User|null $user */
+        $user = auth()->user();
+
+        return self::allowedTabKeys($user) !== [];
+    }
+
+    /**
+     * Make sure the widget never starts on a tab the user may not see.
+     */
+    public function mount(): void
+    {
+        $allowed = $this->allowedTabs();
+
+        if (! in_array($this->activeTab, $allowed, true)) {
+            // Safe: canView() guarantees at least one allowed tab.
+            $this->activeTab = $allowed[0];
+        }
+    }
+
     public function updatedActiveTab(): void
     {
+        $this->ensureTabIsAllowed();
         $this->resetTable();
     }
 
@@ -55,8 +94,10 @@ class SuggestionQueueTable extends TableWidget
 
     public function render(): \Illuminate\View\View
     {
+        $visibleTabs = array_intersect_key($this->tabs(), array_flip($this->allowedTabs()));
+
         return view('filament.widgets.suggestion-queue-table', [
-            'tabs' => collect($this->tabs())
+            'tabs' => collect($visibleTabs)
                 ->map(fn (array $tab) => [
                     'label' => $tab['menuLabel'],
                     'badge' => $tab['query']($this->baseQuery())->count(),
@@ -64,6 +105,30 @@ class SuggestionQueueTable extends TableWidget
                 ])
                 ->all(),
         ]);
+    }
+
+    /**
+     * @return list<string> Tab keys the given user may access, in display order.
+     */
+    private static function allowedTabKeys(?User $user): array
+    {
+        return array_keys(array_filter(
+            self::abilities,
+            static fn (string $ability): bool => $user?->can($ability) ?? false,
+        ));
+    }
+
+    /**
+     * @return list<string>
+     */
+    private function allowedTabs(): array
+    {
+        return self::allowedTabKeys($this->user());
+    }
+
+    private function ensureTabIsAllowed(): void
+    {
+        abort_unless(in_array($this->activeTab, $this->allowedTabs(), true), 403);
     }
 
     /**
@@ -76,11 +141,11 @@ class SuggestionQueueTable extends TableWidget
                 ->label('Status')
                 ->native(false)
                 ->options([
-                    ArticleStates::New ->value => ArticleStates::New ->getLabel(),
+                    ArticleStates::New->value => ArticleStates::New->getLabel(),
                     ArticleStates::ExternalData->value => ArticleStates::ExternalData->getLabel(),
                     ArticleStates::Draft->value => ArticleStates::Draft->getLabel(),
                     ArticleStates::RejectedPublication->value => ArticleStates::RejectedPublication->getLabel(),
-                ])
+                ]),
         ];
     }
 
@@ -137,7 +202,7 @@ class SuggestionQueueTable extends TableWidget
     {
         return [
             self::unprocessed => [
-                'menuLabel' => 'Onbehandelde suggesties',
+                'menuLabel' => 'Nieuwe suggesties',
                 'emptyStateHeading' => 'Geen onbehandelde suggesties gevonden',
                 'emptyStateDescription' => 'het lijkt erop dat we weer helemaal mee zijn met de artikelen van het Vlaams Woordenboek! Kom later nog eens terug',
                 'heading' => __('Suggestie wachtrij'),
@@ -147,8 +212,19 @@ class SuggestionQueueTable extends TableWidget
                     ->whereIn('state', [ArticleStates::New, ArticleStates::ExternalData]),
             ],
 
+            self::incomingSuggestions => [
+                'menuLabel' => 'Redactie wachtrij',
+                'emptyStateHeading' => 'Geen onbehandelde suggesties gevonden',
+                'emptyStateDescription' => 'het lijkt erop dat we weer helemaal mee zijn met de artikelen van het Vlaams Woordenboek! Kom later nog eens terug',
+                'heading' => __('Suggestie wachtrij'),
+                'description' => 'Alle door gebruikers ingediende suggesties die wachten op behandeld te worden.',
+                'icon' => Heroicon::OutlinedQueueList,
+                'query' => fn (Builder $query): Builder => $query
+                    ->whereIn('state', [ArticleStates::EditorialQueue]),
+            ],
+
             self::draft => [
-                'menuLabel' => 'Mijn Kladartikelen',
+                'menuLabel' => 'Mijn artikelen in behandeling',
                 'emptyStateHeading' => 'Geen kladartikelen gevonden',
                 'emptyStateDescription' => 'Het lijkt erop dat je momenteel geen artikelen hebt die je actief aan het bewerken bent',
                 'heading' => __('Mijn kladartikelen'),
@@ -175,19 +251,22 @@ class SuggestionQueueTable extends TableWidget
 
     private function currentTab(): array
     {
+        $this->ensureTabIsAllowed();
+
         return $this->tabs()[$this->activeTab]
             ?? throw new LogicException("Unknown tab [{$this->activeTab}].");
     }
 
-    private function getHeaderActions(): ?array
+    private function getHeaderActions(): array
     {
-        if (in_array($this->activeTab, [self::unprocessed, self::draft])) {
+        if (in_array($this->activeTab, [self::unprocessed, self::draft], true)) {
             return [
                 Action::make('create-article-action')
                     ->label('Artikel toevoegen')
                     ->color('gray')
                     ->icon(Heroicon::OutlinedDocumentPlus)
-                    ->url(ArticleResource::getUrl('create'))
+                    ->visible(fn (): bool => ArticleResource::canCreate())
+                    ->url(ArticleResource::getUrl('create')),
             ];
         }
 

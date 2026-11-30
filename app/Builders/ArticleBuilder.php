@@ -74,7 +74,7 @@ final class ArticleBuilder extends Builder
 
     public function isEditable(): bool
     {
-        return $this->model->state->in([ArticleStates::New, ArticleStates::Draft, ArticleStates::Archived, ArticleStates::RejectedPublication]) &&
+        return $this->model->state->in([ArticleStates::Draft, ArticleStates::Archived, ArticleStates::RejectedPublication]) &&
             !$this->model->state->is(ArticleStates::Approval);
     }
 
