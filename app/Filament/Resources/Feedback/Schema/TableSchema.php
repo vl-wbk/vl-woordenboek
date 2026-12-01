@@ -56,7 +56,7 @@ final readonly class TableSchema
             ->recordActions(actions: self::configureTableRowActions())
             ->filters(filters: self::configureTableFilters())
             ->toolbarActions(self::configureTableBulkActions())
-            ->deferLoading();
+            ->lazyLoaded();
     }
 
     /**
