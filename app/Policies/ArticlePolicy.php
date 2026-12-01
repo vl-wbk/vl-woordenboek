@@ -23,6 +23,8 @@ use Laravel\Pennant\Feature;
 final class ArticlePolicy
 {
     const string DisplayArticle = "display";
+    const string MarkArticle = 'mark';
+    const string DetachEditor = 'detachEditor';
 
     /**
      * Defines all action prefixes used for policy permission checks.
@@ -94,6 +96,18 @@ final class ArticlePolicy
         }
 
         return Response::deny(message: __('U hebt geen machtiging om de suggestie van de gebruiker af te wijzen.'));
+    }
+
+    public function mark(User $user, Article $article): Response
+    {
+        $articleHasCorrectState = $article->state->in(enums: [ArticleStates::ExternalData, ArticleStates::New]);
+
+        $userHasCorrectPermission = $user->can('update:article');
+        $userHasCorrectRole = $user->user_type->in(enums: [UserTypes::Developer, UserTypes::EditorInChief, UserTypes::Developer]);
+
+        return ($articleHasCorrectState && $userHasCorrectPermission && $userHasCorrectRole)
+            ? Response::allow()
+            : Response::deny();
     }
 
     public function viewSuggestion(User $user, Article $article): Response

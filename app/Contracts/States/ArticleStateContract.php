@@ -2,6 +2,7 @@
 
 namespace App\Contracts\States;
 
+use App\Models\User;
 use Illuminate\Support\Carbon;
 
 /**
@@ -23,7 +24,7 @@ interface ArticleStateContract
      *
      * @param  string|null $reason Optional explanation for why the article is being moved to editing
      */
-    public function transitionToEditing(?string $reason = null): bool;
+    public function transitionToEditing(?string $reason = null, ?User $editor = null): bool;
 
     /**
      * Transitions the article into an "Approved" state.
@@ -66,4 +67,8 @@ interface ArticleStateContract
     public function transitionToRejectedPublication(array $feedback): bool;
 
     public function transitionToRejectedSuggestion(array $feedback): bool;
+
+    public function transitionToCommunityArticle(): bool;
+
+    public function transitionToEditorialQueue(): bool;
 }

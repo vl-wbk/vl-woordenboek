@@ -10,6 +10,8 @@ use App\Filament\Resources\Articles\Actions\PreviewArticleAction;
 use App\Filament\Resources\Articles\Actions\RevokePublication;
 use App\Filament\Resources\Articles\Actions\SoftDeleteArticleAction;
 use App\Filament\Resources\Articles\Actions\States as ArticleStateActions;
+use App\Filament\Resources\Articles\Actions\States\MarkAsCommunityArticle;
+use App\Filament\Resources\Articles\Actions\States\MarkAsEditorialArticle;
 use App\Filament\Resources\Articles\ArticleResource;
 use App\Models\Article;
 use App\Models\User;
@@ -108,8 +110,13 @@ final class ViewWord extends ViewRecord
     public function markAsActions(): ActionGroup
     {
         return ActionGroup::make([
-
-        ]);
+            MarkAsEditorialArticle::make(),
+            MarkAsCommunityArticle::make(),
+        ])
+        ->button()
+        ->color('gray')
+        ->label('Markeren als')
+        ->icon(Heroicon::OutlinedTag);
     }
 
     /**

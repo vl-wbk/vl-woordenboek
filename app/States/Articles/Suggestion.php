@@ -28,42 +28,21 @@ final class Suggestion extends ArticleState
     use HandlesDatabaseTransactions;
 
     /**
-     * Transitions the article from the New state to a state that permits editing.
-     *
-     * This method wraps the entire transition process in a database transaction to guarantee that both setting the current user as the editor and updating the article's state occur atomically.
-     * The method accepts an optional reason for the transition, although this parameter is not used within the logic.
-     * Instead, its primary function is to update the article by registering the user responsible for editing and marking the article as moved into Draft state, effectively preparing it for further modifications.
-     *
-     * @param  string|null  $reason An optional explanation for the state transition, currently not used in the logic.
-     * @return bool                 Returns true if both the editor is set and the state update to Draft is successful, otherwise false.
-     *
      * @throws Throwable when the database transaction couldn't complete successfully
      */
-    public function transitionToEditing(?string $reason = null): bool
+    public function transitionToEditorialQueue(): bool
     {
-        return DB::transaction(function (): bool {
-            $this->article->update(['state' => ArticleStates::Draft, 'published_at' => null]);
-            $this->article->setCurrentUserAsEditor();
-
-            return true;
+        return $this->executeInTransaction(function (): bool {
+            return $this->article->update(['state' => ArticleStates::EditorialQueue]);
         });
     }
 
-    /**
-     * @template TReturn
-     * @return TReturn
-     *
-     * @throws DatabaseTransactionException
-     * @throws Throwable
-     */
-    public function transitionToRejectedSuggestion(array $feedback): bool
+    public function transitionToCommunityArticle(): bool
     {
-        return $this->executeInTransaction(function () use ($feedback): bool {
-            return $this->article->update(attributes: [
-                'state' => ArticleStates::RejectedSuggestion,
-                'rejected_by' => Auth::user()->getAuthIdentifier(),
-                'rejection_reason' => $feedback['rejection_reason'],
-            ]);
-        });
+        return $this->executeInTransaction(fn (): bool => $this->article->update(attributes: [
+            'state' => ArticleStates::CommunityPublication,
+            'publisher_id' => auth()->user()->getAuthIdentifier(),
+            'published_at' => now()
+        ]));
     }
 }

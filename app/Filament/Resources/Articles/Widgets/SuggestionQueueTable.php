@@ -160,6 +160,7 @@ class SuggestionQueueTable extends TableWidget
                 ->url(fn (Article $article): string => ArticleResource::getUrl('view', ['record' => $article])),
 
             EditAction::make()
+                ->visible(fn (Article $article): bool => auth()->user()->can('update', $article))
                 ->url(fn (Article $article): string => ArticleResource::getUrl('edit', ['record' => $article])),
         ];
     }

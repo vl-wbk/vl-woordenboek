@@ -27,9 +27,10 @@ trait ManagesArticleStates
         return match ($this->state) {
             ArticleStates::ExternalData => new Articles\ExternalData($this),
             ArticleStates::New => new Articles\Suggestion($this),
+            ArticleStates::EditorialQueue => new Articles\EditorialQueue($this),
             ArticleStates::Draft => new Articles\Draft($this),
             ArticleStates::Approval => new Articles\Approval($this),
-            ArticleStates::Published => new Articles\Published($this),
+            ArticleStates::Published, ArticleStates::CommunityPublication => new Articles\Published($this),
             ArticleStates::Archived => new Articles\Archived($this),
             ArticleStates::RejectedPublication => new Articles\RejectedPublication($this),
             ArticleStates::RejectedSuggestion => new Articles\RejectedSuggestion($this)

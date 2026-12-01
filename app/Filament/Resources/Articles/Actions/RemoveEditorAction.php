@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 namespace App\Filament\Resources\Articles\Actions;
 
+use App\Attributes\Todo;
 use Filament\Support\Enums\Width;
 use App\Enums\DataOrigin;
 use App\Filament\Resources\Articles\ArticleResource;
 use App\Models\Article;
+use App\Policies\ArticlePolicy;
 use Filament\Actions\Action;
 use Filament\Actions\Concerns\CanCustomizeProcess;
 use LogicException;
@@ -26,6 +28,7 @@ use LogicException;
  *
  * @package App\Filament\Resources\ArticleResource\Actions
  */
+#[Todo(message: 'refactor this action class to improve readability', priority: 'high')]
 final class RemoveEditorAction extends Action
 {
     use CanCustomizeProcess;
@@ -66,7 +69,7 @@ final class RemoveEditorAction extends Action
         $this->color('danger');
 
 
-        $this->authorize('detachEditor');
+        $this->authorize(ArticlePolicy::DetachEditor);
         $this->hidden(fn (Article $article): bool => $article->trashed());
 
         $this->requiresConfirmation();
@@ -85,23 +88,14 @@ final class RemoveEditorAction extends Action
         $this->failureNotificationTitle('We konden de redacteur niet loskoppelen van het artikel');
 
         $this->action(function (): void {
-            if ($this->process(fn (Article $article): bool => $this->transitionBackBasedOnOrigin($article))) {
+            if ($this->process(fn (Article $article): bool => $article->articleStatus()->transitionToEditorialQueue())) {
                 $this->success();
+
                 return;
             }
 
             $this->failure();
         });
-    }
-
-    private function transitionBackBasedOnOrigin(Article $article): bool
-    {
-        return match ($article->origin) {
-            DataOrigin::External => $article->articleStatus()->transitionToExternalData(),
-                /** @phpstan-ignore-next-line  */
-            DataOrigin::Suggestion => $article->articleStatus()->transitionToSuggestion(),
-            default => throw new LogicException('Could not found the correct origin to transition'),
-        };
     }
 
     /**
@@ -133,8 +127,8 @@ final class RemoveEditorAction extends Action
     private function getCustomUserBasedModalDescription(Article $article): string
     {
         $description = ($article->editor()->is(auth()->user()))
-            ? 'Weet je zeker dat je jezelf wilt loskoppelen van dit artikel? Je verliest toegang en het artikel wordt opnieuw gemarkeerd als suggestie, ook als je al bewerkingen hebt gedaan. Deze actie kan niet ongedaan worden.'
-            : 'Weet je zeker dat je deze redacteur wilt loskoppelen? Dit kan niet ongedaan worden gemaakt. Het artikel wordt teruggezet als suggestie en de redacteur verliest toegang.';
+            ? 'Weet je zeker dat je jezelf wilt loskoppelen van dit artikel? Je verliest toegang en het artikel wordt opnieuw in de redactie wachtrij geplaatst, ook al je bewerkingen die je hebt uitgevoerd worden behouden. Deze actie kan niet ongedaan worden.'
+            : 'Weet je zeker dat je deze redacteur wilt loskoppelen? Dit kan niet ongedaan worden gemaakt. Het artikel wordt teruggezet in de redactie wachtij en de redacteur verliest toegang.';
 
         return trans($description);
     }

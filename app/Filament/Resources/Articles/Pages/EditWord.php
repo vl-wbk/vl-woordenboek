@@ -99,14 +99,8 @@ final class EditWord extends EditRecord
      */
     public function mutateFormDataBeforeSave(array $data): array
     {
-        if ($this->record->state->in(enums: [ArticleStates::New , ArticleStates::ExternalData]) && $this->record->editor()->doesntExist()) {
-            $this->record->articleStatus()->transitionToEditing();
-        }
-
-        // Bugfix for #413 - This adds an editor when no editor is associated with the article.
-        // Presuming that the user who performed the edit wants to be assigned as editor for that article.
-        elseif ($this->record->editor()->doesntExist()) {
-            $data['editor_id'] = Auth::id();
+        if ($this->record->state->is(ArticleStates::EditorialQueue) && $this->record->editor()->doesntExist()) {
+            $this->record->articleStatus()->transitionToEditing(editor: Auth::user());
         }
 
         return $data;
