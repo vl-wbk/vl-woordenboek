@@ -42,7 +42,9 @@ enum ArticleStates: int implements HasLabel, HasIcon, HasColor, HasDescription
     case ExternalData = 5;          // The article contains information imported from an external source or database integration.
     case RejectedPublication = 6;   // The article was submitted for review but was denied and is not scheduled for publication.
     case RejectedSuggestion = 7;
-    case CommunityPublication = 8; 
+    case CommunityPublication = 8;
+
+    case EditorialQueue = 9;
 
     /**
      * Returns the human-readable Dutch label for each state.
@@ -62,6 +64,7 @@ enum ArticleStates: int implements HasLabel, HasIcon, HasColor, HasDescription
             self::RejectedPublication => 'Afgewezen publicatie',
             self::RejectedSuggestion => 'Afgewezen suggestie',
             self::CommunityPublication => 'Community publicatie',
+            self::EditorialQueue => 'Redactie wachtrij',
         };
     }
 
@@ -74,8 +77,9 @@ enum ArticleStates: int implements HasLabel, HasIcon, HasColor, HasDescription
             self::Published => __('Artikelen die reeds zijn gepubliceerd in het Vlaams Woordenboek'),
             self::Archived => __('Artikelen die niet meer relevant zijn en daarom gearchiveerd zijn'),
             self::RejectedPublication => __('Artikelen die zijn afgewezen wegens het niet voldoen aan de redactionele richtlijnen.'),
-            self::RejectedSuggestion => __('Suggesties voor artikelen die zijn afgewezen door het redactie team.'), 
+            self::RejectedSuggestion => __('Suggesties voor artikelen die zijn afgewezen door het redactie team.'),
             self::CommunityPublication => __('Woordenboek artikelen die zonder redactionele controle door de community zijn gepubliceerd'),
+            self::EditorialQueue => __('Woordenboek artikel(en) in afwachting van de redactie'),
         };
     }
 
@@ -89,7 +93,7 @@ enum ArticleStates: int implements HasLabel, HasIcon, HasColor, HasDescription
     {
         return match ($this) {
             self::New, self::ExternalData => 'gray',
-            self::Draft => 'warning',
+            self::Draft, self::EditorialQueue => 'warning',
             self::Approval => 'primary',
             self::Published, self::CommunityPublication => 'success',
             self::Archived , self::RejectedPublication, self::RejectedSuggestion => 'danger',

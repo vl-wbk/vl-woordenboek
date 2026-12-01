@@ -38,10 +38,7 @@ final class DetachEditorCommand extends Command
             ->get();
 
         $articles->each(function (Article $article): void {
-            match ($article->origin) {
-                DataOrigin::External => $article->articleStatus()->transitionToExternalData(),
-                DataOrigin::Suggestion => $article->articleStatus()->transitionToSuggestion(),
-            };
+            $article->articleStatus()->transitionToEditorialQueue();
         });
 
         $this->info(__('De redacteurs van :count artikelen zijn losgekoppeld wegens inactiviteit', [

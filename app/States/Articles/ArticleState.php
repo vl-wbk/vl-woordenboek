@@ -6,6 +6,7 @@ namespace App\States\Articles;
 
 use App\Contracts\States\ArticleStateContract;
 use App\Models\Article;
+use App\Models\User;
 use Illuminate\Support\Carbon;
 use LogicException;
 
@@ -50,7 +51,7 @@ class ArticleState implements ArticleStateContract
      * {@inheritDoc}
      * @throws LogicException Always, indicating that this transition is not allowed in the current state.
      */
-    public function transitionToEditing(?string $reason = null): bool
+    public function transitionToEditing(?string $reason = null, ?User $editor = null): bool
     {
         throw new LogicException('The method transitionToEditing() is not allowed in the current state.');
     }
@@ -89,5 +90,15 @@ class ArticleState implements ArticleStateContract
     public function transitionToRejectedSuggestion(array $feedback): bool
     {
         throw new LogicException('The method transitionToRejectedSuggestion() is not allowed on the current state.');
+    }
+
+    public function transitionToCommunityArticle(): bool
+    {
+        throw new LogicException('The method transitionToCommunityArticle() is not allowed on the current state.');
+    }
+
+    public function transitionToEditorialQueue(): bool
+    {
+        throw new LogicException('The method transitionToEditorialQueue() is not allowed on the current state.');
     }
 }

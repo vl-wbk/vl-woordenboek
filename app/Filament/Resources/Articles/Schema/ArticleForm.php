@@ -455,7 +455,7 @@ final readonly class ArticleForm
 
                 TextEntry::make('editor.name')
                     ->hintAction(RemoveEditorAction::make())
-                    ->label('Redacteur')
+                    ->label('Initiele redacteur')
                     ->icon(Heroicon::OutlinedUserCircle)
                     ->iconColor('primary')
                     ->columnSpanFull(),

@@ -5,8 +5,10 @@ declare(strict_types=1);
 namespace App\States\Articles;
 
 use App\Attributes\Todo;
+use App\Concerns\HandlesDatabaseTransactions;
 use App\Enums\ArticleStates;
 use Illuminate\Support\Facades\DB;
+use Override;
 use Throwable;
 
 /**
@@ -25,6 +27,8 @@ use Throwable;
  */
 final class Draft extends ArticleState
 {
+    use HandlesDatabaseTransactions;
+
     /**
      * Transitions an article from Draft to Approval state.
      * This method updates the article's state to ArticleStates::Approval.
@@ -34,31 +38,11 @@ final class Draft extends ArticleState
         $this->article->update(attributes: ['state' => ArticleStates::Approval]);
     }
 
-    /**
-     * @throws Throwable When the database transaction couldn't completed successfully
-     */
-    #[Todo(message: 'Write docblock for this function', author: 'Tjoosten', priority: 'low')]
-    public function transitionToExternalData(): bool
+    #[Override]
+    public function transitionToEditorialQueue(): bool
     {
-        return DB::transaction(fn(): bool => $this->article->update(attributes: [
-            'state' => ArticleStates::ExternalData, 'editor_id' => null,
-        ]));
-    }
-
-    /**
-     * Transitions an article from Draft to New (suggestion) state.
-     *
-     * This method performs the state change within a database transaction to ensure atomicity.
-     * It reverts the article's state to ArticleStates::New and clears the assigned editor.
-     *
-     * @return bool True if the update succeeds, false otherwise.
-     *
-     * @throws Throwable When the database transaction couldn't completed successfully
-     */
-    public function transitionToSuggestion(): bool
-    {
-        return DB::transaction(fn(): bool => $this->article->update(attributes: [
-            'state' => ArticleStates::New, 'editor_id' => null,
-        ]));
+        return $this->executeInTransaction(function (): bool {
+            return $this->article->update(['state' => ArticleStates::EditorialQueue]);
+        });
     }
 }

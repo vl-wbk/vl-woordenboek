@@ -10,6 +10,7 @@ use App\Policies\BanPolicy;
 use App\Policies\ExportPolicy;
 use App\Policies\PasskeyPolicy;
 use App\Policies\ThreadPolicy;
+use App\UserTypes;
 use Cmgmyr\Messenger\Models\Thread;
 use Cog\Laravel\Ban\Models\Ban;
 use Filament\Actions\Exports\Models\Export;
@@ -47,6 +48,22 @@ final class AuthorizationServiceProvider extends ServiceProvider
 
         Gate::define('translator', function (User $user): bool {
             return $user->can('vertalingen');
+        });
+
+        Gate::define('viewSuggestionQueue', function (User $user): bool {
+            return $user->user_type->isNot(UserTypes::Normal);
+        });
+
+        Gate::define('viewIncomingSuggestions', function (User $user): bool {
+            return $user->user_type->in(enums: [UserTypes::EditorInChief, UserTypes::Developer, UserTypes::Administrators]);
+        });
+
+        Gate::define('viewOwnDrafts', function (User $user): bool {
+            return $user->user_type->isNot(UserTypes::Normal);
+        });
+
+        Gate::define('viewOwnRejections', function (User $user): bool {
+            return $user->user_type->isNot(UserTypes::Normal);
         });
     }
 }
