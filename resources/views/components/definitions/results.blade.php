@@ -95,7 +95,7 @@
             <div class="col-lg-7">
                 <div class="mb-4 text-start">
                     <span class="badge bg-primary bg-opacity-10 text-primary mb-3 px-3 py-2 rounded-pill small fw-bold text-uppercase">Niet gevonden</span>
-                    <h2 class="h2 fw-bold mb-3">"{{ request()->get('zoekterm', 'Antwerpse koffie') }}"</h2>
+                    <h2 class="h2 fw-bold mb-3">"{{ request()->input('zoekterm', 'Geen zoekterm opgegeven') }}"</h2>
                     <p class="text-muted lead fs-6 mb-4">
                         @if (request()->has('filter.published_after'))
                             Er zijn sinds <strong>{{ \Carbon\Carbon::parse(request('filter.published_after'))->format('d/m/Y') }}</strong> geen nieuwe termen toegevoegd die aan je criteria voldoen.
