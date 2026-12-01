@@ -206,6 +206,11 @@ final class Article extends Model implements AuditableContract, Commentable
         return $this->downvoters_count ?? $this->downvoters()->count();
     }
 
+    public function hasLinkableAuthor(): bool
+    {
+        return $this->author?->exists && filled($this->author->getRouteKey());
+    }
+
     /**
      * @return BelongsTo<User, covariant $this>
      */
@@ -404,6 +409,13 @@ final class Article extends Model implements AuditableContract, Commentable
                 ->squish()
                 ->limit(300);
         });
+    }
+
+    protected function contributorDisplayName(): Attribute
+    {
+        return Attribute::get(fn () => filled($this->author?->name)
+            ? $this->author->name
+            : ($this->contributor_name ?: 'Anonieme gebruiker'));
     }
 
     public function syllablesHtml(): string|HtmlString|null
