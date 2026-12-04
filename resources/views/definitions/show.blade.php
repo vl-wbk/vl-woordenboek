@@ -39,15 +39,22 @@
                     <div class="col-lg-9">
                         <article id="article-content">
                             <ul class="nav nav-tabs" id="articleTabs" role="tablist">
-                                <x-definitions.tab-link name="beschrijving" label="Betekenis" icon="heroicon-o-document-text" active/>
-                                <x-definitions.tab-link name="voorbeelden" label="Voorbeelden" icon="heroicon-o-light-bulb" :count="$exampleCount > 0 ? $exampleCount : null"/>
+                                <x-definitions.tab-link name="beschrijving" label="Betekenis"
+                                                        icon="heroicon-o-document-text" active/>
+
+                                <x-definitions.tab-link name="voorbeelden" label="Voorbeelden"
+                                                        icon="heroicon-o-light-bulb"
+                                                        :count="$exampleCount > 0 ? $exampleCount : null"/>
 
                                 @if ($hasRelated)
-                                    <x-definitions.tab-link name="gerelateerd" label="Gerelateerde woorden" icon="heroicon-o-link" :count="$word->related->count()"/>
+                                    <x-definitions.tab-link name="gerelateerd" label="Gerelateerde woorden"
+                                                            icon="heroicon-o-link"
+                                                            :count="$word->related->count()"/>
                                 @endif
 
                                 @if ($hasSources)
-                                    <x-definitions.tab-link name="bronnen" label="Bronnen" icon="heroicon-o-book-open"/>
+                                    <x-definitions.tab-link name="bronnen" label="Bronnen"
+                                                            icon="heroicon-o-book-open"/>
                                 @endif
                             </ul>
 
@@ -74,6 +81,10 @@
                                 @endif
                             </div>
                         </article>
+
+                        <section id="annotations-section" class="border-top mt-3 pt-3">
+                            <livewire:article-annotations :article="$word"/>
+                        </section>
 
                         <section id="voting-section" class="border-top mt-3 pt-3">
                             <livewire:voting-component :article="$word"/>

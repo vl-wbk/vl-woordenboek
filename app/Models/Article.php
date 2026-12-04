@@ -411,6 +411,11 @@ final class Article extends Model implements AuditableContract, Commentable
         });
     }
 
+    public function annotations(): HasMany
+{
+    return $this->hasMany(Annotation::class);
+}
+
     protected function contributorDisplayName(): Attribute
     {
         return Attribute::get(fn () => filled($this->author?->name)

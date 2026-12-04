@@ -49,6 +49,8 @@ enum UserTypes: int implements HasLabel, HasColor, HasIcon
      */
     case Administrators = 4;
 
+    case CommunityModerator = 5;
+
     /**
      * Provides human-readable labels for each user type in Dutch.
      *
@@ -63,6 +65,7 @@ enum UserTypes: int implements HasLabel, HasColor, HasIcon
             self::EditorInChief => 'Eindredacteur',
             self::Developer => 'Ontwikkelaar',
             self::Administrators => 'Administrator',
+            self::CommunityModerator => 'Community moderator',
         };
 
         return trans($usertype);
@@ -82,6 +85,7 @@ enum UserTypes: int implements HasLabel, HasColor, HasIcon
             self::Administrators => 'heroicon-o-key',
             self::Editor, self::EditorInChief => 'heroicon-o-pencil',
             self::Normal => 'heroicon-o-users',
+            self::CommunityModerator => 'heroicon-o-shield',
         };
     }
 
@@ -100,7 +104,7 @@ enum UserTypes: int implements HasLabel, HasColor, HasIcon
         return match ($this) {
             self::Developer, self::Administrators => 'danger',
             self::Editor, self::EditorInChief => 'gray',
-            self::Normal => 'success',
+            self::Normal, self::CommunityModerator => 'success',
         };
     }
 }
