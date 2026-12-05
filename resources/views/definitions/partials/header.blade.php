@@ -15,7 +15,7 @@
                     Zoeken
                 </a>
             </li>
-            <li class="breadcrumb-item active fw-semibold" aria-current="page">
+            <li class="breadcrumb-item active fw-semibold " aria-current="page">
                 {{ $word->word }}
             </li>
         </ol>
@@ -24,7 +24,7 @@
     {{-- Title + counters --}}
     <div class="d-flex flex-wrap align-items-end justify-content-between gap-2">
         <div class="d-flex flex-wrap align-items-baseline gap-2">
-            <h1 class="display-5 color-green fw-bold lh-1 mb-0">{{ $word->word }}</h1>
+            <h1 class="display-5 color-green special-elite-regular fw-bold lh-1 mb-0">{{ $word->word }}</h1>
 
             @if ($word->characteristics)
                 <span class="fst-italic text-muted">{{ $word->characteristics }}</span>
