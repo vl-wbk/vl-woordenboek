@@ -1,31 +1,49 @@
 @php
-    $selectedIds = collect(explode(',', (string) request('regio', '')))
-        ->map(fn ($id) => (int) $id)
-        ->filter()
-        ->unique()
-        ->sort()
-        ->values();
+    $rawRegio = trim((string) request('regio', ''));
 
-    // Builds the URL with a clean, sorted, comma-separated regio param.
-    $buildUrl = function (array $ids): string {
-        sort($ids);
+    $selectedIds = $rawRegio === ''
+        ? collect()
+        : collect(explode(',', $rawRegio))
+            ->map(static fn (string $id): int => (int) trim($id))
+            ->filter(static fn (int $id): bool => $id > 0)
+            ->unique()
+            ->sort()
+            ->values();
+
+    /**
+     * Builds the URL with a clean, sorted, comma-separated `regio` query param
+     * and resets `page` so pagination starts from page 1.
+     */
+    $buildUrl = static function (array $ids): string {
+        $cleanIds = collect($ids)
+            ->map(static fn ($id): int => (int) $id)
+            ->filter(static fn (int $id): bool => $id > 0)
+            ->unique()
+            ->sort()
+            ->values()
+            ->all();
 
         $url = request()->fullUrlWithQuery([
-            'regio' => $ids === [] ? null : implode(',', $ids),
+            'regio' => $cleanIds === [] ? null : implode(',', $cleanIds),
             'page'  => null,
         ]);
 
-        return str_replace('%2C', ',', $url); // commas are valid in a query string
+        return str_replace('%2C', ',', $url);
     };
 
-    $regionUrl = function (int $id) use ($selectedIds, $buildUrl): string {
+    $regionUrl = static function (int $id) use ($selectedIds, $buildUrl): string {
         $current = $selectedIds->all();
 
-        return $buildUrl(
-            in_array($id, $current, true)
-                ? array_values(array_diff($current, [$id]))
-                : [...$current, $id]
-        );
+        if (in_array($id, $current, true)) {
+            $next = array_values(array_filter(
+                $current,
+                static fn (int $currentId): bool => $currentId !== $id
+            ));
+        } else {
+            $next = [...$current, $id];
+        }
+
+        return $buildUrl($next);
     };
 
     $clearUrl = $buildUrl([]);

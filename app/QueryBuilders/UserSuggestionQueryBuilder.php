@@ -7,6 +7,7 @@ namespace App\QueryBuilders;
 use App\Enums\ArticleStates;
 use App\Models\Article;
 use App\Models\User;
+use App\States\Articles\ArticleState;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Http\Request;
@@ -84,6 +85,8 @@ final class UserSuggestionQueryBuilder
             ArticleStates::RejectedPublication,
             ArticleStates::Published,
             ArticleStates::ExternalData,
+            ArticleStates::CommunityPublication,
+            ArticleStates::EditorialQueue,
         ];
     }
 

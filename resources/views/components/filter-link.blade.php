@@ -20,10 +20,14 @@
     // We pass the new filters array to fullUrlWithQuery
     $query = ['filter' => $nextFilters];
     $query['page'] = null;
+
+    $id = 'filter-'.$field.'-'.md5((string) $value);
 @endphp
 
 <div class="form-check form-switch">
-    <input class="form-check-input" value="{{ urldecode(request()->fullUrlWithQuery($query)) }}" type="checkbox" id="flexSwitchCheckChecked" onchange="location.href=this.value"
-        @checked($isActive)>
-    <label class="form-check-label" for="flexSwitchCheckChecked">{{ $slot }}</label>
+    <input class="form-check-input" type="checkbox" id="{{ $id }}" value="{{ request()->fullUrlWithQuery($query) }}" onchange="location.href=this.value" @checked($isActive)>
+
+    <label class="form-check-label" for="{{ $id }}">
+        {{ $slot }}
+    </label>
 </div>

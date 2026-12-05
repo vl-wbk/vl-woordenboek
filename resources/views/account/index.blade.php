@@ -108,7 +108,7 @@
 
     @if ($contributions->total() > 0)
         <!-- Listing Card -->
-        <div class="card border-0 shadow-sm minimal-card mb-4">
+        <div class="card shadow-sm minimal-card rounded-4 border-0 mb-4">
             <div class="card-body p-0 minimal-list">
                 @foreach ($contributions as $article)
                     <div class="minimal-list-item px-4 py-3 position-relative">
@@ -158,7 +158,7 @@
             @endif
         </div>
 
-    @else 
+    @else
         <!-- Blank Slate / Empty State -->
         <div class="minimal-empty-state text-center px-4 py-5 mb-4">
             <div class="mb-4 shadow-sm d-inline-flex align-items-center justify-content-center empty-state-icon-wrapper">

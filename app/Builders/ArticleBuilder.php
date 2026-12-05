@@ -177,6 +177,11 @@ final class ArticleBuilder extends Builder
         return !$this->isHidden() && $this->model->published_at->isPast();
     }
 
+    public function isCommunityPublication(): bool
+    {
+        return $this->model->state->is(ArticleStates::CommunityPublication);
+    }
+
     /**
      * Scope the query by vote score category.
      *

@@ -97,7 +97,7 @@
         {{-- 3. Grafieken --}}
         <div class="container-fluid mb-4 mb-md-5">
             <div class="row g-3">
-                <div class="col-12 col-lg-7">
+                <div class="col-12 col-lg-4">
                     <div class="card border-0 shadow-sm rounded-3 overflow-hidden h-100">
                         <div class="card-header bg-white border-bottom px-4 pt-4 pb-3">
                             <div class="d-flex align-items-start justify-content-between gap-3 mb-3">
@@ -124,7 +124,7 @@
                     </div>
                 </div>
 
-                <div class="col-12 col-lg-5">
+                <div class="col-12 col-lg-4">
                     <div class="card border-0 shadow-sm rounded-3 overflow-hidden h-100">
                         <div class="card-header bg-white border-bottom px-4 pt-4 pb-3">
                             <div class="d-flex align-items-start justify-content-between gap-3 mb-3">
@@ -168,7 +168,17 @@
                     <ul class="nav nav-tabs border-0 gap-1" id="activityTabs" role="tablist">
                         <li class="nav-item" role="presentation">
                             <button class="nav-link active text-secondary-emphasis fw-medium px-3 py-2" id="published-tab" data-bs-toggle="tab" data-bs-target="#pane-published" type="button" role="tab" aria-controls="pane-published" aria-selected="true">
-                                Publicaties
+                                Redactionele artikelen
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link text-secondary-emphasis fw-medium px-3 py-2" id="published-tab" data-bs-toggle="tab" data-bs-target="#pane-published" type="button" role="tab" aria-controls="pane-published" aria-selected="true">
+                                Community artikelen
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link text-secondary-emphasis fw-medium px-3 py-2" id="published-tab" data-bs-toggle="tab" data-bs-target="#pane-published" type="button" role="tab" aria-controls="pane-published" aria-selected="true">
+                                Annotaties
                             </button>
                         </li>
                     </ul>

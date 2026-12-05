@@ -88,7 +88,7 @@ final readonly class SearchWordQuery
      * @param  Request $request The incoming HTTP request carrying the search parameters.
      * @return LengthAwarePaginator<int, Article> A paginated slice of matching Article models with the needed relations eager-loaded.
      */
-    public function execute(Request $request): LengthAwarePaginator
+   public function execute(Request $request): LengthAwarePaginator
     {
         $query = $this->baseQuery($request)
             ->allowedSorts($this->getAllowedSorts())
@@ -98,7 +98,7 @@ final readonly class SearchWordQuery
         $this->applyPhraseRanking($query, $request);
 
         return $query
-            ->orderBy('created_at', 'desc')
+            ->orderBy('articles.created_at', 'desc')
             ->fastPaginate(self::RESULTS_PER_PAGE)
             ->appends($request->query());
     }
@@ -116,7 +116,10 @@ final readonly class SearchWordQuery
         $regionIds = $this->selectedRegionIds($request);
 
         if ($regionIds !== []) {
-            $query->whereHas('regions', fn (Builder $q) => $q->whereKey($regionIds));
+            $query->whereHas(
+                'regions',
+                fn (Builder $q) => $q->whereIn('regions.id', $regionIds),
+            );
         }
 
         return $query;
@@ -124,25 +127,23 @@ final readonly class SearchWordQuery
 
     public function availableRegions(Request $request): Collection
     {
-        // Counts follow the search only: date filters, region filter and pagination are ignored,
-        // so the numbers stay stable while the user clicks through regions.
-        $facetRequest = $request->duplicate(
-            query: Arr::except($request->query(), ['filter', 'page', 'regio']),
-        );
-
-        $articleIds = $this->baseQuery($facetRequest)
-            ->select('articles.id')
-            ->toBase();
+        // Counts follow the search & visibility only: date filters, region filter,
+        // and pagination are ignored so pill counts stay stable while toggling regions.
+        $facetQuery = Article::query()
+            ->where(fn (Builder $query) => $this->applyVisibilityFilters($query, $request))
+            ->where(fn (Builder $query) => $this->applySearchStrategy($query, $request))
+            ->select('articles.id');
 
         // region_id => number of matching articles
         $counts = DB::table('article_region')
             ->select('region_id', DB::raw('COUNT(DISTINCT article_id) AS total'))
-            ->whereIn('article_id', $articleIds)
+            ->whereIn('article_id', $facetQuery->toBase())
             ->groupBy('region_id')
             ->pluck('total', 'region_id');
 
         // A selected region always stays in the list, even with 0 results.
         $regionIds = $counts->keys()
+            ->map(fn ($id): int => (int) $id)
             ->merge($this->selectedRegionIds($request))
             ->unique()
             ->values();
