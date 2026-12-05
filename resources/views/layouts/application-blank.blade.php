@@ -143,7 +143,7 @@
                             @if (auth()->user()->unreadNotifications()->count() > 0)
                                 <x-heroicon-s-bell-alert class="icon" />
                             @else
-                                <x-heroicon-s-bell class="icon" />
+                                <x-heroicon-s-bell class="icon me-1" />
                             @endif
                             <span class="">
                                 {{ auth()->user()->unreadNotifications()->where('type', '!=', \Filament\Notifications\DatabaseNotification::class)->count() }}
@@ -154,12 +154,12 @@
                     <!-- Messages -->
                     <li class="nav-item">
                         <a href="{{ route('profile:inbox') }}" class="nav-link">
-                            <x-heroicon-s-envelope class="icon" />
-                            @if (auth()->user()->unreadMessagesCount() > 0)
-                                <span class="badge bg-danger position-absolute top-0 start-100 translate-middle rounded-pill ps-2">
-                                    {{ auth()->user()->unreadMessagesCount() }}
-                                </span>
-                            @endif
+                            <x-heroicon-s-envelope class="icon me-1" />
+
+                            <span class="">
+                                {{ auth()->user()->unreadMessagesCount() }}
+                            </span>
+
                         </a>
                     </li>
 
