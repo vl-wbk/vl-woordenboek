@@ -44,6 +44,80 @@
     --_ring: #0969da;
 }
 
+/// Link brand footer
+.link-slate {
+    --link-color: #fff;
+    --link-rgb: 255, 212, 158;
+    --stain-amber: 212, 136, 23;
+
+    position: relative;
+    color: var(--link-color);
+    text-decoration: none;
+    border-radius: 0.25rem;
+    isolation: isolate;
+    transition: color 0.15s ease;
+}
+
+/* Keep logo and text above the ink stains */
+.link-slate > img,
+.link-slate > span {
+    position: relative;
+    z-index: 1;
+}
+
+/* Main ink blotches */
+.link-slate::before {
+    content: "";
+    position: absolute;
+    inset: -0.55rem -0.85rem;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.65;
+    background:
+        radial-gradient(ellipse 18px 11px at 14% 78%, rgba(var(--link-rgb), 0.34) 0 55%, rgba(var(--link-rgb), 0.14) 75%, transparent 100%),
+        radial-gradient(circle at 22% 88%, rgba(var(--link-rgb), 0.42) 0 3.5px, transparent 4.5px),
+        radial-gradient(circle at 9% 64%, rgba(var(--link-rgb), 0.3) 0 2.5px, transparent 3.5px),
+        radial-gradient(ellipse 22px 12px at 86% 24%, rgba(var(--stain-amber), 0.4) 0 50%, rgba(var(--stain-amber), 0.16) 75%, transparent 100%),
+        radial-gradient(circle at 94% 38%, rgba(var(--link-rgb), 0.36) 0 3px, transparent 4px);
+    //transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+/* Secondary fine ink splatter */
+.link-slate::after {
+    content: "";
+    position: absolute;
+    inset: -0.65rem -0.95rem;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.5;
+    background:
+        radial-gradient(circle at 52% 90%, rgba(var(--link-rgb), 0.35) 0 3px, transparent 4px),
+        radial-gradient(circle at 48% 95%, rgba(var(--stain-amber), 0.4) 0 2px, transparent 3px),
+        radial-gradient(circle at 74% 12%, rgba(var(--link-rgb), 0.32) 0 2.5px, transparent 3.5px),
+        radial-gradient(circle at 31% 14%, rgba(var(--stain-amber), 0.34) 0 2.2px, transparent 3.2px);
+    //transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.link-slate:hover {
+    color: #ffe7c7;
+}
+
+.link-slate:hover::before {
+    opacity: 0.95;
+    //transform: scale(1.04);
+}
+
+.link-slate:hover::after {
+    opacity: 0.8;
+    //transform: scale(1.06);
+}
+
+.link-slate:focus-visible {
+    outline: 2px solid var(--link-color);
+    outline-offset: 3px;
+}
+/// END link brand footer
+
 .btn-bmac {
     @include button-variant(#FFDD00, #e6c700);
 }

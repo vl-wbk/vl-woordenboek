@@ -38,14 +38,20 @@
     @include('feed::links')
 </head>
 
+@php
+    $rawSupportLink = Illuminate\Support\Facades\Config::get('flemish-dictionary.buy-me-a-coffee.hyperlink');
+    $supportLink = is_string($rawSupportLink) && $rawSupportLink !== '' ? $rawSupportLink : null;
+    $buyMeACoffeeEnabled = ($supportButtonIssue ?? null) === null;
+@endphp
+
 <body class="d-flex flex-column h-100">
     <nav class="navbar navbar-expand-lg navbar-dark bg-navbar shadow-sm">
     <div class="{{ $containerSize ?? 'container-fluid' }}">
         <!-- Brand -->
-        <a class="navbar-brand" href="{{ url('/') }}">
-            <img src="{{ asset('img/app-logo.png') }}" class="rounded me-2" alt="{{ config('app.name', 'Laravel') }}" width="25" height="25">
-            <span class="d-none d-sm-inline special-elite-regular">{{ config('app.name', 'Laravel') }}</span>
-        </a>
+       <a class="navbar-brand link-slate" href="{{ url('/') }}">
+    <img src="{{ asset('img/app-logo.png') }}" class="rounded me-2" alt="{{ config('app.name', 'Laravel') }}" width="25" height="25">
+    <span class="d-none d-sm-inline special-elite-regular">{{ config('app.name', 'Laravel') }}</span>
+</a>
 
         <!-- Toggler Button -->
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
@@ -215,14 +221,18 @@
             <div class="row">
                 {{-- Kolom 1: Merk, missie & open-source licenties --}}
             <div class="col-lg-4 pe-lg-5">
-                <a class="d-inline-flex align-items-center mb-3 text-white text-decoration-none"
-                   href="{{ url('/') }}"
-                   aria-label="{{ config('app.name', 'Laravel') }} startpagina">
-                    <x:heroicon-s-book-open class="icon icon-back-to-results brand-gradient" aria-hidden="true" />
-                    <span class="fs-4 special-elite-regular fw-bold ms-2">{{ config('app.name', 'Laravel') }}</span>
-                </a>
+                <a class="d-inline-flex align-items-center mb-3 text-decoration-none link-slate"
+   href="{{ url('/') }}"
+   aria-label="{{ config('app.name', 'Laravel') }} startpagina">
+    <img src="{{ asset('img/app-logo.png') }}"
+         class="rounded me-2"
+         alt="{{ config('app.name', 'Laravel') }}"
+         width="25"
+         height="25">
+    <span class="fs-4 special-elite-regular fw-bold ms-2">{{ config('app.name', 'Laravel') }}</span>
+</a>
 
-                <p class="small text-white-50 mb-3">
+                <p class="small text-white-50 special-elite-regular  mb-3">
                     {{ __('layout/application.footer.information-section.info-paragraph') }}
                     De broncode valt onder de <span class="text-white">MIT-licentie</span>; de documentatie onder
                     <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/"
@@ -255,11 +265,13 @@
                             {{ __('layout/application.footer.links-section.home') }}
                         </a>
                     </li>
+
                     <li>
                         <a href="{{ route('statistics') }}" class="text-white text-decoration-none">
                             {{ __('layout/application.footer.links-section.statistics') }}
                         </a>
                     </li>
+
                     @if (app(\App\Settings\ProjectInformationSettings::class)->pageActive)
                         <li>
                             <a href="{{ route('project-information') }}" class="text-white text-decoration-none">
@@ -267,18 +279,21 @@
                             </a>
                         </li>
                     @endif
-                    @if (\App\Models\Blog::count('id') > 0)
-                        <li>
-                            <a href="{{ route('news:index') }}" class="text-white text-decoration-none">
-                                {{ __('layout/application.footer.links-section.news') }}
-                            </a>
-                        </li>
-                    @endif
+
                     <li>
                         <a href="mailto:contact@vlaamswoordenboek.be" class="text-white text-decoration-none">
                             {{ __('layout/application.footer.links-section.contact') }}
                         </a>
                     </li>
+
+                    @if ($buyMeACoffeeEnabled && $supportLink)
+                        <li>
+                            <a href="{{ route('statistics') }}" class="text-white text-decoration-none">
+                                <span>Steun ons</span>
+                                <x-tabler-external-link class="ms-1 icon opacity-50" aria-hidden="true" />
+                            </a>
+                        </li>
+                    @endif
                 </ul>
             </div>
 

@@ -181,6 +181,11 @@
                                 Annotaties
                             </button>
                         </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link text-secondary-emphasis fw-medium px-3 py-2" id="published-tab" data-bs-toggle="tab" data-bs-target="#pane-published" type="button" role="tab" aria-controls="pane-published" aria-selected="true">
+                                Voorbeeldzinnen
+                            </button>
+                        </li>
                     </ul>
                 </div>
 
